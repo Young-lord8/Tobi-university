@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teacher Dashboard — Tobi University</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="seal">TU</div>
+      <div class="brand-text">
+        <div class="school-name">Tobi University</div>
+        <div class="motto">Faculty Portal</div>
+      </div>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Dashboard</div>
+      <button class="nav-item active" data-section="overview"><span class="dot"></span>Overview</button>
+      <button class="nav-item" data-section="courses"><span class="dot"></span>My Courses</button>
+      <button class="nav-item" data-section="grades"><span class="dot"></span>Grade Entry</button>
+      <button class="nav-item" data-section="attendance"><span class="dot"></span>Attendance</button>
+      <button class="nav-item" data-section="announcements"><span class="dot"></span>Announcements</button>
+      <button class="nav-item" data-section="timetable"><span class="dot"></span>Timetable</button>
+      <button class="nav-item" data-section="profile"><span class="dot"></span>Profile</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" onclick="logout()">↩ &nbsp;Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="greeting">Welcome back</h2>
+        <div class="who">Staff ID: <b id="staffId">—</b></div>
+      </div>
+      <div class="who" id="dateNow"></div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="section active" id="sec-overview">
+      <div class="grid grid-3" id="overviewStats"></div>
+      <div class="card" style="margin-top:20px;">
+        <div class="panel-title"><h2>My Courses</h2></div>
+        <div id="overviewCourses"><div class="empty">Loading…</div></div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="sec-courses">
+      <div class="card">
+        <div class="panel-title"><h2>Assigned Courses</h2></div>
+        <div class="table-wrap"><table id="coursesTable"><thead>
+          <tr><th>Code</th><th>Title</th><th>Units</th><th>Students</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- GRADE ENTRY -->
+    <section class="section" id="sec-grades">
+      <div class="card">
+        <div class="panel-title">
+          <h2>Grade Entry</h2>
+          <select id="gradeCourseSelect" onchange="loadRoster()"></select>
+        </div>
+        <div class="table-wrap"><table id="rosterTable"><thead>
+          <tr><th>Student</th><th>Matric No.</th><th>CA (0–30)</th><th>Exam (0–70)</th><th>Total</th><th>Grade</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="section" id="sec-attendance">
+      <div class="card">
+        <div class="panel-title">
+          <h2>Mark Attendance</h2>
+          <div class="flex gap-8">
+            <select id="attCourseSelect" onchange="loadAttendanceRoster()"></select>
+            <input type="date" id="attDate" onchange="loadAttendanceRoster()" />
+          </div>
+        </div>
+        <div class="table-wrap"><table id="attendanceRosterTable"><thead>
+          <tr><th>Student</th><th>Matric No.</th><th>Status</th></tr>
+        </thead><tbody></tbody></table></div>
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="saveAttendance()">Save attendance</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="section" id="sec-announcements">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="panel-title"><h2>Post an announcement</h2></div>
+          <div class="field"><label>Title</label><input id="annTitle" placeholder="e.g. CSC201 mid-semester test" /></div>
+          <div class="field"><label>Audience</label>
+            <select id="annAudience"><option value="all">Everyone</option><option value="student">Students only</option></select>
+          </div>
+          <div class="field"><label>Message</label><textarea id="annContent" rows="4" placeholder="Write your announcement…"></textarea></div>
+          <button class="btn btn-brass" onclick="postAnnouncement()">Post announcement</button>
+        </div>
+        <div class="card">
+          <div class="panel-title"><h2>Recent announcements</h2></div>
+          <div id="announcementsList"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="section" id="sec-timetable">
+      <div class="card">
+        <div class="panel-title"><h2>Teaching Timetable</h2></div>
+        <div id="timetableList"><div class="empty">Loading…</div></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="section" id="sec-profile">
+      <div class="card" style="max-width:480px;">
+        <div class="panel-title"><h2>My Profile</h2></div>
+        <div id="profileBox"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

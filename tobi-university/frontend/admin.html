@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — Tobi University</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="seal">TU</div>
+      <div class="brand-text">
+        <div class="school-name">Tobi University</div>
+        <div class="motto">Registrar Console</div>
+      </div>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Dashboard</div>
+      <button class="nav-item active" data-section="overview"><span class="dot"></span>Overview</button>
+      <div class="nav-label">People</div>
+      <button class="nav-item" data-section="students"><span class="dot"></span>Students</button>
+      <button class="nav-item" data-section="teachers"><span class="dot"></span>Teachers</button>
+      <div class="nav-label">Academics</div>
+      <button class="nav-item" data-section="courses"><span class="dot"></span>Courses</button>
+      <button class="nav-item" data-section="timetable"><span class="dot"></span>Timetable</button>
+      <div class="nav-label">Finance</div>
+      <button class="nav-item" data-section="fees"><span class="dot"></span>Fees</button>
+      <div class="nav-label">Communication</div>
+      <button class="nav-item" data-section="announcements"><span class="dot"></span>Announcements</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" onclick="logout()">↩ &nbsp;Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2>Registrar Console</h2>
+        <div class="who">Signed in as <b id="adminName">—</b></div>
+      </div>
+      <div class="who" id="dateNow"></div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="section active" id="sec-overview">
+      <div class="grid grid-4" id="overviewStats"></div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="section" id="sec-students">
+      <div class="card">
+        <div class="panel-title">
+          <h2>Students</h2>
+          <button class="btn btn-brass btn-sm" onclick="openModal('studentModal')">+ Add student</button>
+        </div>
+        <div class="table-wrap"><table id="studentsTable"><thead>
+          <tr><th>Name</th><th>Email</th><th>Matric No.</th><th>Department</th><th>Level</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TEACHERS -->
+    <section class="section" id="sec-teachers">
+      <div class="card">
+        <div class="panel-title">
+          <h2>Teachers</h2>
+          <button class="btn btn-brass btn-sm" onclick="openModal('teacherModal')">+ Add teacher</button>
+        </div>
+        <div class="table-wrap"><table id="teachersTable"><thead>
+          <tr><th>Name</th><th>Email</th><th>Staff ID</th><th>Department</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="sec-courses">
+      <div class="card">
+        <div class="panel-title">
+          <h2>Courses</h2>
+          <button class="btn btn-brass btn-sm" onclick="openModal('courseModal')">+ Add course</button>
+        </div>
+        <div class="table-wrap"><table id="coursesTable"><thead>
+          <tr><th>Code</th><th>Title</th><th>Units</th><th>Lecturer</th><th>Level</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="section" id="sec-timetable">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="panel-title"><h2>Add timetable slot</h2></div>
+          <div class="field"><label>Course</label><select id="ttCourseSelect"></select></div>
+          <div class="row-2">
+            <div class="field"><label>Day</label>
+              <select id="ttDay">
+                <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                <option>Thursday</option><option>Friday</option><option>Saturday</option>
+              </select>
+            </div>
+            <div class="field"><label>Venue</label><input id="ttVenue" placeholder="LT1" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Start</label><input type="time" id="ttStart" /></div>
+            <div class="field"><label>End</label><input type="time" id="ttEnd" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="addTimetableSlot()">Add slot</button>
+        </div>
+        <div class="card">
+          <div class="panel-title"><h2>Full Timetable</h2></div>
+          <div id="timetableList"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="section" id="sec-fees">
+      <div class="card">
+        <div class="panel-title">
+          <h2>Fee Records</h2>
+          <button class="btn btn-brass btn-sm" onclick="openModal('feeModal')">+ New fee record</button>
+        </div>
+        <div class="table-wrap"><table id="feesTable"><thead>
+          <tr><th>Student</th><th>Session</th><th>Semester</th><th>Due</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="section" id="sec-announcements">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="panel-title"><h2>Post an announcement</h2></div>
+          <div class="field"><label>Title</label><input id="annTitle" /></div>
+          <div class="field"><label>Audience</label>
+            <select id="annAudience"><option value="all">Everyone</option><option value="student">Students only</option><option value="teacher">Teachers only</option></select>
+          </div>
+          <div class="field"><label>Message</label><textarea id="annContent" rows="4"></textarea></div>
+          <button class="btn btn-brass" onclick="postAnnouncement()">Post announcement</button>
+        </div>
+        <div class="card">
+          <div class="panel-title"><h2>All announcements</h2></div>
+          <div id="announcementsList"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Student modal -->
+<div class="modal-backdrop" id="studentModal">
+  <div class="modal">
+    <h3>Add student</h3>
+    <div class="field"><label>Full name</label><input id="sName" /></div>
+    <div class="field"><label>Email</label><input id="sEmail" type="email" /></div>
+    <div class="field"><label>Password</label><input id="sPassword" type="password" /></div>
+    <div class="row-2">
+      <div class="field"><label>Department</label><input id="sDept" value="Computer Science" /></div>
+      <div class="field"><label>Level</label><select id="sLevel"><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option></select></div>
+    </div>
+    <div class="flex gap-8" style="margin-top:10px;">
+      <button class="btn btn-primary" onclick="createStudent()">Create</button>
+      <button class="btn btn-outline" onclick="closeModal('studentModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Teacher modal -->
+<div class="modal-backdrop" id="teacherModal">
+  <div class="modal">
+    <h3>Add teacher</h3>
+    <div class="field"><label>Full name</label><input id="tName" /></div>
+    <div class="field"><label>Email</label><input id="tEmail" type="email" /></div>
+    <div class="field"><label>Password</label><input id="tPassword" type="password" /></div>
+    <div class="field"><label>Department</label><input id="tDept" value="Computer Science" /></div>
+    <div class="flex gap-8" style="margin-top:10px;">
+      <button class="btn btn-primary" onclick="createTeacher()">Create</button>
+      <button class="btn btn-outline" onclick="closeModal('teacherModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Course modal -->
+<div class="modal-backdrop" id="courseModal">
+  <div class="modal">
+    <h3>Add course</h3>
+    <div class="row-2">
+      <div class="field"><label>Code</label><input id="cCode" placeholder="CSC201" /></div>
+      <div class="field"><label>Units</label><input id="cUnits" type="number" value="3" /></div>
+    </div>
+    <div class="field"><label>Title</label><input id="cTitle" placeholder="Data Structures" /></div>
+    <div class="row-2">
+      <div class="field"><label>Department</label><input id="cDept" value="Computer Science" /></div>
+      <div class="field"><label>Level</label><select id="cLevel"><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option></select></div>
+    </div>
+    <div class="field"><label>Lecturer</label><select id="cTeacher"><option value="">Unassigned</option></select></div>
+    <div class="flex gap-8" style="margin-top:10px;">
+      <button class="btn btn-primary" onclick="createCourse()">Create</button>
+      <button class="btn btn-outline" onclick="closeModal('courseModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fee modal -->
+<div class="modal-backdrop" id="feeModal">
+  <div class="modal">
+    <h3>New fee record</h3>
+    <div class="field"><label>Student</label><select id="fStudent"></select></div>
+    <div class="row-2">
+      <div class="field"><label>Session</label><input id="fSession" value="2025/2026" /></div>
+      <div class="field"><label>Semester</label><select id="fSemester"><option>First</option><option>Second</option></select></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Amount due (₦)</label><input id="fAmount" type="number" placeholder="150000" /></div>
+      <div class="field"><label>Due date</label><input id="fDue" type="date" /></div>
+    </div>
+    <div class="flex gap-8" style="margin-top:10px;">
+      <button class="btn btn-primary" onclick="createFee()">Create</button>
+      <button class="btn btn-outline" onclick="closeModal('feeModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Enroll-in-course modal (from course row) -->
+<div class="modal-backdrop" id="courseEnrollModal">
+  <div class="modal">
+    <h3>Enroll student in course</h3>
+    <div class="field"><label>Student</label><select id="ceStudent"></select></div>
+    <input type="hidden" id="ceCourseId" />
+    <div class="flex gap-8" style="margin-top:10px;">
+      <button class="btn btn-primary" onclick="submitCourseEnroll()">Enroll</button>
+      <button class="btn btn-outline" onclick="closeModal('courseEnrollModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

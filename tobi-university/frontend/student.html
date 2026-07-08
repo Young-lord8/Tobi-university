@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Dashboard — Tobi University</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="seal">TU</div>
+      <div class="brand-text">
+        <div class="school-name">Tobi University</div>
+        <div class="motto">Student Portal</div>
+      </div>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Dashboard</div>
+      <button class="nav-item active" data-section="overview"><span class="dot"></span>Overview</button>
+      <button class="nav-item" data-section="courses"><span class="dot"></span>My Courses</button>
+      <button class="nav-item" data-section="grades"><span class="dot"></span>Grades</button>
+      <button class="nav-item" data-section="attendance"><span class="dot"></span>Attendance</button>
+      <button class="nav-item" data-section="fees"><span class="dot"></span>Fees</button>
+      <button class="nav-item" data-section="timetable"><span class="dot"></span>Timetable</button>
+      <button class="nav-item" data-section="announcements"><span class="dot"></span>Announcements</button>
+      <button class="nav-item" data-section="profile"><span class="dot"></span>Profile</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" onclick="logout()">↩ &nbsp;Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="greeting">Welcome back</h2>
+        <div class="who">Matric No: <b id="matricNo">—</b></div>
+      </div>
+      <div class="who" id="dateNow"></div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="section active" id="sec-overview">
+      <div class="grid grid-4" id="overviewStats"></div>
+
+      <div class="grid grid-2" style="margin-top:20px;">
+        <div class="card">
+          <div class="panel-title"><h2>Recent announcements</h2></div>
+          <div id="overviewAnnouncements"><div class="empty">Loading…</div></div>
+        </div>
+        <div class="card">
+          <div class="panel-title"><h2>Outstanding fees</h2></div>
+          <div id="overviewFees"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="section" id="sec-courses">
+      <div class="card">
+        <div class="panel-title">
+          <h2>My Courses</h2>
+          <button class="btn btn-brass btn-sm" onclick="openEnrollModal()">+ Enroll in a course</button>
+        </div>
+        <div class="table-wrap"><table id="coursesTable"><thead>
+          <tr><th>Code</th><th>Title</th><th>Units</th><th>Lecturer</th><th>Session</th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- GRADES -->
+    <section class="section" id="sec-grades">
+      <div class="card">
+        <div class="panel-title"><h2>My Grades</h2></div>
+        <div class="table-wrap"><table id="gradesTable"><thead>
+          <tr><th>Code</th><th>Title</th><th>Units</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section class="section" id="sec-attendance">
+      <div class="grid grid-3" id="attendanceSummary" style="margin-bottom:16px;"></div>
+      <div class="card">
+        <div class="panel-title"><h2>Attendance Log</h2></div>
+        <div class="table-wrap"><table id="attendanceTable"><thead>
+          <tr><th>Date</th><th>Course</th><th>Status</th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="section" id="sec-fees">
+      <div class="card">
+        <div class="panel-title"><h2>Fee Statement</h2></div>
+        <div class="table-wrap"><table id="feesTable"><thead>
+          <tr><th>Session</th><th>Semester</th><th>Amount Due</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr>
+        </thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="section" id="sec-timetable">
+      <div class="card">
+        <div class="panel-title"><h2>My Timetable</h2></div>
+        <div id="timetableList"><div class="empty">Loading…</div></div>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="section" id="sec-announcements">
+      <div class="card">
+        <div class="panel-title"><h2>Announcements</h2></div>
+        <div id="announcementsList"><div class="empty">Loading…</div></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="section" id="sec-profile">
+      <div class="card" style="max-width:480px;">
+        <div class="panel-title"><h2>My Profile</h2></div>
+        <div id="profileBox"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Enroll modal -->
+<div class="modal-backdrop" id="enrollModal">
+  <div class="modal">
+    <h3>Enroll in a course</h3>
+    <div class="field">
+      <label>Course</label>
+      <select id="enrollCourseSelect"></select>
+    </div>
+    <div class="flex gap-8" style="margin-top:16px;">
+      <button class="btn btn-primary" onclick="submitEnroll()">Enroll</button>
+      <button class="btn btn-outline" onclick="closeEnrollModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>
